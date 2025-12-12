@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抽奖控制后台</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+        .control-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .control-section {
+            margin-bottom: 30px;
+        }
+        .control-section h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        .control-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.5em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+        .control-btn:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .status-info {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .status-info p {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="control-container">
+        <h1>抽奖控制后台</h1>
+        
+        <!-- 抽奖控制区 -->
+        <div class="control-section">
+            <h2>抽奖操作</h2>
+            <div class="control-buttons">
+                <button id="startDraw" class="control-btn">开始抽奖</button>
+                <button id="stopDraw" class="control-btn" disabled>停止抽奖</button>
+                <button id="resetDraw" class="control-btn">重置</button>
+                <button id="goToAdmin" class="control-btn">返回管理</button>
+            </div>
+        </div>
+        
+        <!-- 状态信息区 -->
+        <div class="control-section">
+            <h2>当前状态</h2>
+            <div class="status-info">
+                <p id="currentPrizeInfo">当前奖项：</p>
+                <p id="drawStatus">抽奖状态：就绪</p>
+                <p id="totalParticipants">总参与人数：0</p>
+                <p id="remainingParticipants">剩余参与人数：0</p>
+                <p id="totalWinners">已产生获奖者：0</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="control.js"></script>
+</body>
+</html>

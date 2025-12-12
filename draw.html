@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抽奖页面</title>
+    <link rel="stylesheet" href="draw_style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>抽奖页面</h1>
+        
+        <!-- 抽奖结果区 - 大屏核心区域 -->
+        <div class="section main-section">
+            <h2 id="currentPrizeTitle">当前奖项</h2>
+            <div id="currentPrize"></div>
+            <div id="rollingName"></div>
+        </div>
+        
+        <!-- 抽奖控制区（已移至后端） -->
+        <div class="section control-section" style="display: none;">
+            <button id="startDraw" class="draw-btn">开始抽奖</button>
+            <button id="stopDraw" class="draw-btn" disabled>停止抽奖</button>
+            <button id="resetDraw" class="draw-btn">重置</button>
+            <button id="goToAdmin" class="draw-btn">返回管理</button>
+        </div>
+        
+        <!-- 底部信息区 - 大屏辅助信息 -->
+        <div class="bottom-section">
+            <!-- 获奖者列表 -->
+            <div class="section">
+                <h2>获奖者名单</h2>
+                <div id="winnersList"></div>
+            </div>
+            
+            <!-- 统计信息 -->
+            <div class="section">
+                <h2>统计信息</h2>
+                <div id="statistics">
+                    <p id="totalParticipants">总参与人数：0</p>
+                    <p id="remainingParticipants">剩余参与人数：0</p>
+                    <p id="totalWinners">已产生获奖者：0</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="draw.js"></script>
+</body>
+</html>

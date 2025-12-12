@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抽奖小工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>抽奖小工具</h1>
+        
+        <div class="section">
+            <h2>欢迎使用抽奖小工具</h2>
+            <p>请选择您要进行的操作：</p>
+            <div class="button-group">
+                <button id="goToAdmin" class="main-btn">进入管理页面</button>
+                <button id="goToDraw" class="main-btn">进入抽奖页面</button>
+            </div>
+            <div class="info">
+                <h3>功能说明：</h3>
+                <ul>
+                    <li><strong>管理页面</strong>：设置参与人员名单和奖项信息</li>
+                    <li><strong>抽奖页面</strong>：进行抽奖操作和查看结果</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 跳转到管理页面
+        document.getElementById('goToAdmin').addEventListener('click', () => {
+            window.location.href = 'admin.html';
+        });
+        
+        // 跳转到抽奖页面
+        document.getElementById('goToDraw').addEventListener('click', () => {
+            window.location.href = 'draw.html';
+        });
+    </script>
+</body>
+</html>

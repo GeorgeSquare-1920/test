@@ -1,0 +1,268 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 10px;
+    color: #fff;
+    overflow: hidden;
+}
+
+html, body {
+    font-size: 16px;
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 4em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    flex-shrink: 0;
+}
+
+.section {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+}
+
+h2 {
+    margin-bottom: 15px;
+    font-size: 2.5em;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 抽奖区域 */
+#currentPrize {
+    font-size: 3.5em;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+#rollingName {
+    font-size: 10em;
+    font-weight: bold;
+    margin: 40px 0;
+    color: #fff;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+    min-height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+}
+
+/* 按钮样式 */
+.draw-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 20px 50px;
+    border-radius: 60px;
+    cursor: pointer;
+    font-size: 2em;
+    font-weight: bold;
+    margin: 0 15px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    min-width: 180px;
+}
+
+.draw-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+}
+
+.draw-btn:disabled {
+    background: rgba(255, 255, 255, 0.1);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 获奖者列表 */
+#winnersList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+}
+
+/* 奖项目录容器 */
+.prize-container {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 215, 0, 0.05) 100%);
+    border-radius: 12px;
+    overflow: hidden;
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.prize-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(255, 215, 0, 0.25);
+}
+
+/* 奖项标题 */
+.prize-title {
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.8) 0%, rgba(255, 200, 0, 0.6) 100%);
+    padding: 10px 15px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+    text-align: left;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 奖项获奖者列表 */
+.prize-winners {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+}
+
+/* 获奖者项 */
+.winner-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    font-size: 1.1em;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    border-left: 4px solid rgba(255, 215, 0, 0.6);
+}
+
+.winner-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(5px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* 获奖者序号 */
+.winner-number {
+    font-weight: bold;
+    margin-right: 12px;
+    color: #ffd700;
+    font-size: 1.1em;
+    width: 30px;
+    text-align: center;
+    background: rgba(255, 215, 0, 0.2);
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+/* 获奖者名字 */
+.winner-name {
+    flex-grow: 1;
+    text-align: left;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 统计信息 */
+#statistics {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+#statistics p {
+    font-size: 2em;
+    margin: 15px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* 底部信息区样式 */
+.bottom-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.bottom-section .section {
+    flex: 1;
+    min-width: 45%;
+}
+
+/* 主区域样式 */
+.main-section {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* 控制区域样式 */
+.control-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* 滚动动画 */
+@keyframes roll {
+    0% { transform: translateY(-10px); opacity: 0.5; }
+    100% { transform: translateY(10px); opacity: 1; }
+}
+
+.rolling {
+    animation: roll 0.1s infinite alternate;
+}
